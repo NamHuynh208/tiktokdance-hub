@@ -1,6 +1,7 @@
 // Camera + model Teachable Machine. Mỗi khung hình gọi onFrame({ label, prob }).
 // Thêm ?mock vào URL để chạy không cần model/webcam: bấm phím số để giả lập tư thế.
 const norm = s => String(s).normalize('NFC').trim();
+const SIZE = 600; // khung vuông (Teachable Machine cũng thu dữ liệu khung vuông), đủ nét khi phóng to
 
 const Pose = {
   running: false,
@@ -13,10 +14,10 @@ const Pose = {
 
     try {
       const model = await tmPose.load(CONFIG.modelURL + 'model.json', CONFIG.modelURL + 'metadata.json');
-      const webcam = new tmPose.Webcam(320, 320, true); // true = lật gương
+      const webcam = new tmPose.Webcam(SIZE, SIZE, true); // true = lật gương
       await webcam.setup();
       await webcam.play();
-      canvas.width = canvas.height = 320;
+      canvas.width = canvas.height = SIZE;
       const ctx = canvas.getContext('2d');
       let checked = false;
 
@@ -50,7 +51,7 @@ const Pose = {
 
 function startMock(canvas, onFrame, classes) {
   let current = classes[0];
-  canvas.width = canvas.height = 320;
+  canvas.width = canvas.height = SIZE;
   const ctx = canvas.getContext('2d');
   addEventListener('keydown', e => {
     const k = Number(e.key);
@@ -58,13 +59,13 @@ function startMock(canvas, onFrame, classes) {
   });
   const loop = () => {
     ctx.fillStyle = '#111';
-    ctx.fillRect(0, 0, 320, 320);
+    ctx.fillRect(0, 0, SIZE, SIZE);
     ctx.fillStyle = '#fff';
-    ctx.font = '14px sans-serif';
-    ctx.fillText('GIẢ LẬP — bấm phím số:', 12, 24);
+    ctx.font = 'bold 26px Arial';
+    ctx.fillText('GIẢ LẬP — bấm phím số:', 24, 48);
     classes.forEach((c, i) => {
       ctx.fillStyle = c === current ? '#ffa31a' : '#aaa';
-      ctx.fillText(`${i + 1}. ${c}`, 12, 52 + i * 22);
+      ctx.fillText(`${i + 1}. ${c}`, 24, 100 + i * 42);
     });
     onFrame({ label: current, prob: 0.95 });
     requestAnimationFrame(loop);

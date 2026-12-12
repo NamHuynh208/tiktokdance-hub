@@ -52,6 +52,7 @@ document.querySelectorAll('.tab').forEach(btn => {
     stopAll();
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
     document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== btn.dataset.tab; });
+    document.body.className = btn.dataset.tab; // CSS đổi bố cục theo tab
     if (btn.dataset.tab === 'challenge') loadBoard();
   };
 });

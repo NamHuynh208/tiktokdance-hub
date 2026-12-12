@@ -34,14 +34,30 @@ svg { width: 100%; height: 100%; fill: currentColor; display: block; }
 .hd { font-style: normal; font-size: .7rem; background: var(--accent); color: #000; border-radius: 3px; padding: 1px 4px; margin-left: 4px; vertical-align: middle; }
 
 /* ---------- Bố cục ---------- */
-main { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 0 20px 24px; max-width: 1400px; margin: 0 auto; }
-.pane { grid-column: 1; grid-row: 1; min-width: 0; }
-.cam-panel { grid-column: 2; grid-row: 1; position: sticky; top: 12px; align-self: start; display: flex; flex-direction: column; gap: 10px; align-items: center; background: var(--panel); border-radius: 8px; padding: 14px; }
-.cam-wrap { position: relative; width: 100%; }
-.badge { position: absolute; top: 8px; right: 8px; background: #e00; font-size: .75rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; }
-#cam { width: 100%; aspect-ratio: 1; background: #000; border-radius: 6px; display: block; }
-.live { margin: 0; color: var(--muted); }
-.warn { margin: 0; color: var(--accent); font-size: .9rem; }
+/* Camera ở giữa, to nhất có thể: vừa chiều ngang, cao bằng màn hình trừ thanh trên + tab */
+main { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 0 20px 24px; }
+.cam-panel { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* Chừa chỗ cho tiêu đề, nút và trạng thái bên dưới để vẫn thấy lúc đang nhảy */
+.cam-wrap { position: relative; width: min(100%, calc(100vh - 340px)); min-width: 280px; }
+#cam { width: 100%; aspect-ratio: 1; background: var(--panel); border-radius: 8px; display: block; }
+.badge { position: absolute; top: 10px; right: 10px; background: #e00; font-size: .8rem; font-weight: 700; padding: 3px 8px; border-radius: 3px; }
+#camBtn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.2rem; padding: 16px 32px; }
+.live { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .7); font-weight: 700; font-size: 1.05rem; }
+.warn { margin: 0; color: var(--accent); font-size: .9rem; text-align: center; }
+.pane { width: 100%; max-width: 960px; min-width: 0; }
+.pane .title { margin-top: 4px; }
+body:not(.learn) .pane { text-align: center; }
+body:not(.learn) .actions, body:not(.learn) .chips { justify-content: center; }
+body:not(.learn) .pane h3, body:not(.learn) .board { max-width: 520px; margin-left: auto; margin-right: auto; text-align: left; }
+
+/* Tab Tập nhảy: video mẫu là khung chính, camera ở cột bên phải */
+body.learn main { display: grid; grid-template-columns: 1fr 340px; align-items: start; max-width: 1400px; margin: 0 auto; }
+body.learn .pane { grid-column: 1; grid-row: 1; max-width: none; }
+body.learn .cam-panel { grid-column: 2; grid-row: 1; position: sticky; top: 12px; background: var(--panel); border-radius: 8px; padding: 14px; }
+body.learn .cam-wrap { width: 100%; min-width: 0; }
+body.learn #camBtn { font-size: 1rem; padding: 12px 24px; }
+body.learn .live { font-size: .9rem; }
+body.learn .pane .title { margin-top: 18px; }
 
 /* ---------- Khung video ---------- */
 .player { position: relative; background: #111; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; }
@@ -77,9 +93,10 @@ main { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 0 20
 .pane h3 { border-left: 4px solid var(--accent); padding-left: 8px; margin-top: 28px; }
 .primary { background: var(--accent); border: none; color: #000; border-radius: 999px; padding: 12px 24px; }
 .primary:hover { background: #ffb84d; }
-#chSave, #markPlay { background: var(--pill); border: none; border-radius: 999px; padding: 12px 24px; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
-.row input { flex: 1; min-width: 180px; background: #2b2b2b; border: 1px solid #3a3a3a; border-radius: 999px; padding: 12px 18px; }
+#markPlay { background: var(--pill); border: none; border-radius: 999px; padding: 12px 24px; }
+input.pill { flex: 1; min-width: 180px; max-width: 360px; border: 2px solid #333; }
+input.pill:focus { border-color: var(--accent); }
+.title .hd { font-size: .9rem; vertical-align: middle; }
 .status { font-size: 1.3rem; font-weight: 700; min-height: 1.6em; }
 .status.ok { color: var(--ok); }
 .status.bad { color: var(--bad); }
@@ -104,8 +121,10 @@ pre { background: #111; padding: 8px; border-radius: 4px; white-space: pre-wrap;
   .top-icons { margin-left: 0; gap: 12px; }
   .icon { width: 26px; height: 26px; }
   .pills { padding: 14px; }
-  main { grid-template-columns: 1fr; padding: 0 14px 20px; gap: 16px; }
-  .cam-panel { grid-column: 1; grid-row: 1; position: static; }
-  .pane { grid-row: 2; }
+  main { padding: 0 14px 20px; gap: 16px; }
+  .cam-wrap { width: 100%; min-width: 0; }
+  body.learn main { grid-template-columns: 1fr; }
+  body.learn .cam-panel { grid-column: 1; grid-row: 1; position: static; }
+  body.learn .pane { grid-row: 2; }
   .title, .pane h2 { font-size: 1.35rem; }
 }
