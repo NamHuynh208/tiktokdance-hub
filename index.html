@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTokDance Hub — Nhẹ Buông Conan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Icon trang trí, vẽ bằng SVG -->
+  <header class="topbar">
+    <span class="icon burger" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18v2.6H3zm0 5.7h18v2.6H3zm0 5.7h18V19H3z"/></svg>
+    </span>
+    <h1 class="logo">TikTokDance<span>hub</span></h1>
+    <div class="top-icons" aria-hidden="true">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M19 10.2A7 7 0 0 0 5.4 8.6 5 5 0 0 0 6 18.6h12.5a4.2 4.2 0 0 0 .5-8.4zM13 13v4h-2v-4H8l4-4.5 4 4.5z"/></svg></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.4 3.4 0 1 1 0 6.8A3.4 3.4 0 0 1 12 6zm0 14a8 8 0 0 1-6.2-3c.7-1.9 3.6-3 6.2-3s5.5 1.1 6.2 3a8 8 0 0 1-6.2 3z"/></svg></span>
+    </div>
+  </header>
+
+  <nav class="pills">
+    <button class="tab active" data-tab="learn">Tập nhảy</button>
+    <button class="tab" data-tab="check">Check động tác</button>
+    <button class="tab" data-tab="challenge">Challenge <i class="hd">HD</i></button>
+  </nav>
+
+  <main>
+    <aside class="cam-panel">
+      <div class="cam-wrap">
+        <span class="badge">● LIVE</span>
+        <canvas id="cam" width="320" height="320"></canvas>
+      </div>
+      <button id="camBtn" class="primary">Bật camera</button>
+      <p id="live" class="live">Camera chưa bật</p>
+      <p id="warn" class="warn" hidden></p>
+    </aside>
+
+    <!-- Phần 1 -->
+    <section id="learn" class="pane">
+      <div class="player">
+        <video id="tutorial" playsinline muted></video>
+        <p id="noVideo" class="no-video" hidden>Chưa có video mẫu (assets/tutorial.mp4)</p>
+        <div class="bar">
+          <span id="vCur">00:00</span>
+          <div class="track"><div id="vProg"></div></div>
+          <span id="vDur">00:00</span>
+        </div>
+      </div>
+      <h2 id="learnTitle" class="title"></h2>
+      <p class="move"><span id="learnFrom"></span> → <b id="learnTo"></b></p>
+      <div class="actions">
+        <button id="learnPrev" class="pill" aria-label="Động tác trước">◀</button>
+        <button id="learnTry" class="pill primary">Tôi thử</button>
+        <button id="learnNext" class="pill" aria-label="Động tác sau">▶</button>
+        <label class="pill speed">Tốc độ
+          <select id="speed">
+            <option value="0.5">0.5x</option>
+            <option value="0.75" selected>0.75x</option>
+            <option value="1">1x</option>
+          </select>
+        </label>
+      </div>
+      <p id="learnStatus" class="status">Xem video mẫu, rồi bấm "Tôi thử".</p>
+      <div class="channel">
+        <span class="avatar">TD</span>
+        <div>
+          <b>TikTokDance Hub</b> <span class="verified" title="Đã xác minh">▶</span>
+          <p>69.2K vũ công đăng ký · <span id="stepCount"></span> động tác</p>
+        </div>
+      </div>
+      <ol id="learnChips" class="chips"></ol>
+    </section>
+
+    <!-- Phần 2 -->
+    <section id="check" class="pane" hidden>
+      <h2>Nhảy theo nhạc, sai động tác nào sẽ dừng ở đó</h2>
+      <ol id="checkChips" class="chips"></ol>
+      <button id="checkStart" class="primary">Bắt đầu</button>
+      <p id="checkStatus" class="status"></p>
+      <div id="markPanel" hidden>
+        <p><b>Chế độ đo thời điểm:</b> bấm Phát, đến lúc mỗi động tác thì bấm phím Space.</p>
+        <button id="markPlay">Phát nhạc</button>
+        <pre id="markOut"></pre>
+      </div>
+    </section>
+
+    <!-- Phần 3 -->
+    <section id="challenge" class="pane" hidden>
+      <h2>Dance challenge <small>· được xem nhiều nhất tuần này</small></h2>
+      <div class="row">
+        <input id="playerName" maxlength="30" placeholder="Tên của bạn / nhóm">
+        <button id="chStart" class="primary">Bắt đầu</button>
+      </div>
+      <ol id="chChips" class="chips"></ol>
+      <p id="chStatus" class="status"></p>
+      <button id="chSave" hidden>Lưu điểm lên bảng xếp hạng</button>
+      <h3>Top vũ công hot nhất</h3>
+      <ol id="board" class="board"><li>Đang tải…</li></ol>
+    </section>
+  </main>
+
+  <audio id="music" preload="auto"></audio>
+
+  <!-- Thư viện Teachable Machine Pose (giống đoạn code Export) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/pose.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
