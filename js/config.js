@@ -8,7 +8,7 @@ const CONFIG = {
   NEUTRAL_NAME: 'Đứng thả tay', // tên hiển thị của tư thế bắt đầu
   OTHER: 'Khac',        // lớp "động tác khác / vật lạ"
 
-  threshold: 0.75,      // xác suất tối thiểu để tính là đang ở tư thế
+  threshold: 0.6,       // xác suất tối thiểu để tính là đang ở tư thế; 0.75 làm rớt lần giơ tay phải lên cao (model phân vân trái/phải ~50–60%)
   holdMs: 150,          // phải giữ tư thế bao lâu (ms) mới tính; nhạc tốc độ thật có tư thế chỉ giữ ~0.2 s
 
   // --- Phần 1: Tập nhảy ---
