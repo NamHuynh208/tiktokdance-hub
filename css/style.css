@@ -114,6 +114,16 @@ input.pill:focus { border-color: var(--accent); }
 .board b { color: var(--accent); }
 pre { background: #111; padding: 8px; border-radius: 4px; white-space: pre-wrap; }
 
+/* ---------- Desktop rộng (Check/Challenge): camera cao gần hết màn hình, nút + trạng thái sang cột phải ---------- */
+@media (min-width: 1100px) {
+  body:not(.learn) main { display: grid; grid-template-columns: auto minmax(320px, 420px); justify-content: center; align-items: start; gap: 32px; }
+  /* Giữ khung vuông vì model Teachable Machine học trên ảnh vuông; kéo dãn sẽ nhận diện kém đi */
+  body:not(.learn) .cam-wrap { width: min(calc(100vh - 190px), calc(100vw - 520px)); }
+  body:not(.learn) .pane { text-align: left; max-width: 420px; }
+  body:not(.learn) .actions, body:not(.learn) .chips { justify-content: flex-start; }
+  body:not(.learn) .pane h3, body:not(.learn) .board { margin-left: 0; }
+}
+
 /* ---------- Mobile: logo giữa, icon hai bên, camera lên trên ---------- */
 @media (max-width: 760px) {
   .topbar { padding: 10px 14px; gap: 12px; }
