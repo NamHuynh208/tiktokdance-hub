@@ -136,14 +136,16 @@ function countdown(el, n) {
 }
 
 // stopOnFail = true: phần 2 (dừng ở động tác sai). false: phần 3 (nhảy hết bài, tính điểm).
-async function runTimeline(statusEl, chipsEl, stopOnFail, onEnd) {
+// rate: tốc độ nhạc. Mốc t tính theo thời gian trong file nhạc nên không phải đổi; chỉ otherMaxMs (đồng hồ thật) giãn theo.
+async function runTimeline(statusEl, chipsEl, stopOnFail, onEnd, rate = 1) {
   const results = [];
   renderChips(chipsEl, 0, results);
   await countdown(statusEl, 3);
   const tl = createTimeline(steps, {
-    before: C.windowBefore, after: C.windowAfter, otherLabel: C.OTHER, otherMaxMs: C.otherMaxMs,
+    before: C.windowBefore, after: C.windowAfter, otherLabel: C.OTHER, otherMaxMs: C.otherMaxMs / rate,
   });
   music.currentTime = 0;
+  music.playbackRate = rate;
   try { await music.play(); } catch { return setStatus(statusEl, 'Không phát được nhạc: kiểm tra ' + C.music, 'bad'); }
   setStatus(statusEl, `Sắp tới: ${steps[0].name}`);
 
@@ -174,7 +176,7 @@ async function runTimeline(statusEl, chipsEl, stopOnFail, onEnd) {
 $('#checkStart').onclick = () => {
   const st = $('#checkStatus');
   if (needCam(st)) return;
-  runTimeline(st, $('#checkChips'), true, () => setStatus(st, 'Đúng hết các động tác!', 'ok'));
+  runTimeline(st, $('#checkChips'), true, () => setStatus(st, 'Đúng hết các động tác!', 'ok'), Number($('#checkSpeed').value));
 };
 renderChips($('#checkChips'));
 
