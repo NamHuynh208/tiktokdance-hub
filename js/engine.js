@@ -46,6 +46,7 @@ function createTransition(prev, target, transitionMs) {
 function createTimeline(steps, o) {
   let i = 0;
   let otherSince = null;
+  let mustLeave = null; // nhãn vừa trúng: bước sau trùng nhãn phải rời tư thế rồi làm lại mới tính
   const hits = steps.map(() => 0); // xác suất lúc trúng, 0 = trượt
   return {
     hits,
@@ -64,8 +65,10 @@ function createTimeline(steps, o) {
         otherSince = null;
       }
 
-      if (t >= s.t - o.before && t <= s.t + o.after && stable === s.label) {
+      if (stable !== mustLeave) mustLeave = null;
+      if (t >= s.t - o.before && t <= s.t + o.after && stable === s.label && stable !== mustLeave) {
         hits[i] = prob;
+        mustLeave = s.label;
         return { type: 'hit', index: i++ };
       }
       if (t > s.t + o.after) return { type: 'miss', index: i++ };

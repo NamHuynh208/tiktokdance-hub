@@ -136,7 +136,7 @@ function countdown(el, n) {
 }
 
 // stopOnFail = true: phần 2 (dừng ở động tác sai). false: phần 3 (nhảy hết bài, tính điểm).
-// rate: tốc độ nhạc. Mốc t tính theo thời gian trong file nhạc nên không phải đổi; chỉ otherMaxMs (đồng hồ thật) giãn theo.
+// rate: tốc độ nhạc (phần 2, 3). Mốc t tính theo thời gian trong file nhạc nên không phải đổi; chỉ otherMaxMs (đồng hồ thật) giãn theo.
 async function runTimeline(statusEl, chipsEl, stopOnFail, onEnd, rate = 1) {
   const results = [];
   renderChips(chipsEl, 0, results);
@@ -195,7 +195,7 @@ if (new URLSearchParams(location.search).has('mark')) {
 
 // ---------- Phần 3: Challenge + Supabase ----------
 const SB = C.supabase;
-let lastScore = null;
+let lastScore = null, lastRate = 1;
 
 async function sb(path, opts = {}) {
   const r = await fetch(`${SB.url}/rest/v1/${path}`, {
@@ -227,16 +227,18 @@ $('#chStart').onclick = () => {
   if (needCam(st)) return;
   if (!$('#playerName').value.trim()) return setStatus(st, 'Nhập tên trước đã!', 'bad');
   $('#chSave').hidden = true;
+  lastRate = Number($('#chSpeed').value);
   runTimeline(st, $('#chChips'), false, tl => {
     lastScore = scoreOf(tl.hits);
     const n = tl.hits.filter(p => p > 0).length;
     setStatus(st, `Trúng ${n}/${steps.length} động tác — ${lastScore} điểm`, 'ok');
     $('#chSave').hidden = !SB.url;
-  });
+  }, lastRate);
 };
 
 $('#chSave').onclick = async () => {
-  const name = $('#playerName').value.trim().slice(0, 30);
+  const tag = lastRate === 1 ? '' : ` (${lastRate}x)`; // nhạc chậm thì ghi tốc độ cạnh tên cho bảng xếp hạng công bằng
+  const name = $('#playerName').value.trim().slice(0, 30 - tag.length) + tag; // cột name tối đa 30 ký tự
   $('#chSave').disabled = true;
   try {
     await sb('scores', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ name, score: lastScore }) });

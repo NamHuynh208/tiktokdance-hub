@@ -17,8 +17,8 @@ const CONFIG = {
 
   // --- Phần 2 & 3: Check động tác / Challenge ---
   music: 'assets/music.mp3',
-  windowBefore: 0.2,    // giây: được vào tư thế sớm hơn thời điểm t bao nhiêu (các động tác chỉ cách nhau ~0.45 s)
-  windowAfter: 0.4,     // giây: được trễ hơn thời điểm t bao nhiêu (gồm cả độ trễ holdMs)
+  windowBefore: 1.0,    // giây: được làm sớm hơn t bao nhiêu; lớn hơn khoảng cách giữa các động tác (~0.45 s) nên xong động tác trước là làm động tác sau được ngay
+  windowAfter: 0.6,     // giây: được trễ hơn t bao nhiêu (gồm cả độ trễ holdMs + model)
   otherMaxMs: 4000,     // rơi vào lớp OTHER lâu hơn mức này (ms) thì báo sai; dạo đầu ~2.8 s đứng thả tay, giữa bài có đoạn ~2.5 s toàn động tác ngoài 7 lớp
 
   // Các động tác theo thứ tự trong bài.

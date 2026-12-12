@@ -36,6 +36,13 @@ assert.deepStrictEqual(tl.update(0, 4.6, null, 'X', 0.9), { type: 'miss', index:
 assert.deepStrictEqual(tl.update(0, 5, null, 'X', 0.9), { type: 'end', index: 2 });
 assert.strictEqual(scoreOf(tl.hits), 90);
 
+// Bước lặp cùng nhãn: giữ nguyên tư thế không tính lần 2, phải rời ra rồi vào lại
+tl = createTimeline([{ label: 'A', t: 2 }, { label: 'A', t: 2.5 }], { ...o, before: 1 });
+assert.deepStrictEqual(tl.update(0, 1.9, 'A', 'A', 0.9), { type: 'hit', index: 0 });
+assert.strictEqual(tl.update(0, 2.0, 'A', 'A', 0.9), null);
+assert.strictEqual(tl.update(0, 2.1, null, 'Khac', 0.9), null);
+assert.deepStrictEqual(tl.update(0, 2.2, 'A', 'A', 0.9), { type: 'hit', index: 1 });
+
 tl = createTimeline(steps, o);
 assert.strictEqual(tl.update(0, 0.1, null, 'Khac', 0.9), null);
 assert.deepStrictEqual(tl.update(1500, 0.2, null, 'Khac', 0.9), { type: 'other', index: 0 });
