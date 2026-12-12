@@ -26,12 +26,13 @@ function createTransition(prev, target, transitionMs) {
       // Sau khi quá giờ phải rời tư thế trước rồi vào lại, không thì đồng hồ tự đếm lại ngay
       if (phase === 'reset' && stable !== prev) phase = 'prev';
       if (phase === 'prev' && stable === prev) {
-        phase = 'target';
+        phase = prev === target ? 'leave' : 'target'; // lặp lại cùng động tác: phải hạ tay rồi làm lại
         deadline = now + transitionMs;
         return 'prevOk';
       }
-      if (phase === 'target') {
-        if (stable === target) { phase = 'done'; return 'done'; }
+      if (phase === 'leave' && stable !== prev) phase = 'target';
+      if (phase === 'leave' || phase === 'target') {
+        if (phase === 'target' && stable === target) { phase = 'done'; return 'done'; }
         if (now > deadline) { phase = 'reset'; return 'timeout'; }
       }
       return null;

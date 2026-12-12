@@ -19,6 +19,13 @@ assert.strictEqual(tr.update(2060, null), null);
 assert.strictEqual(tr.update(2100, 'P'), 'prevOk');
 assert.strictEqual(tr.update(2500, 'T'), 'done');
 
+// Transition lặp cùng động tác: giữ nguyên tư thế không tính, phải rời ra rồi vào lại
+const rep = createTransition('P', 'P', 1000);
+assert.strictEqual(rep.update(0, 'P'), 'prevOk');
+assert.strictEqual(rep.update(100, 'P'), null);
+assert.strictEqual(rep.update(200, null), null);
+assert.strictEqual(rep.update(400, 'P'), 'done');
+
 // Timeline
 const steps = [{ label: 'A', t: 2 }, { label: 'B', t: 4 }];
 const o = { before: 0.5, after: 0.5, otherLabel: 'Khac', otherMaxMs: 1000 };

@@ -9,7 +9,7 @@ const Pose = {
   async start(canvas, onFrame, onWarn) {
     if (this.running) return;
     this.running = true;
-    const classes = [CONFIG.NEUTRAL, CONFIG.OTHER, ...CONFIG.steps.map(s => s.label)].map(norm);
+    const classes = [...new Set([CONFIG.NEUTRAL, CONFIG.OTHER, ...CONFIG.steps.map(s => s.label)].map(norm))]; // steps lặp lại nhãn
     if (new URLSearchParams(location.search).has('mock')) return startMock(canvas, onFrame, classes);
 
     try {
