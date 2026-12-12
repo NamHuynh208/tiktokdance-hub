@@ -4,7 +4,8 @@ const CONFIG = {
   modelURL: 'model/',
 
   // Tên lớp trong Teachable Machine (gõ y hệt, nên viết không dấu)
-  NEUTRAL: 'Dung yen',  // tư thế bắt đầu, trước động tác 1
+  NEUTRAL: 'Tay o bung', // tư thế bắt đầu, trước động tác 1 (model nháp chưa có lớp 'Dung yen')
+  NEUTRAL_NAME: 'Tay ở bụng', // tên hiển thị của tư thế bắt đầu
   OTHER: 'Khac',        // lớp "động tác khác / vật lạ"
 
   threshold: 0.75,      // xác suất tối thiểu để tính là đang ở tư thế
@@ -25,11 +26,10 @@ const CONFIG = {
   //   name:  tên hiển thị
   //   video: [giây bắt đầu, giây kết thúc] đoạn mẫu trong tutorialVideo (phần 1)
   //   t:     giây trong file nhạc lúc phải ở tư thế này (phần 2, 3) — đo bằng trang ?mark
+  // Model nháp train từ video TikTok (2 người) — chỉ để thử web, KHÔNG nộp. Thay bằng model nhóm tự thu.
   steps: [
-    { label: 'Che tran',  name: 'Che trán kiểu Conan', video: [0.0, 2.5], t: 3.0 },
-    { label: 'Gio 2 tay', name: 'Giơ cao hai tay',     video: [2.5, 5.0], t: 5.5 },
-    { label: 'Chi ngang', name: 'Chỉ tay sang ngang',  video: [5.0, 7.5], t: 8.0 },
-    { label: 'Chong hong', name: 'Chống hông',         video: [7.5, 10],  t: 10.5 },
+    { label: 'Tay len cao',  name: 'Giơ một tay lên cao',   video: [8.5, 11.8],  t: 6.5 },
+    { label: 'Tay canh dau', name: 'Đưa tay lên cạnh đầu',  video: [12.2, 15.8], t: 8.7 },
   ],
 
   // Supabase (phần 3). Để trống thì bảng xếp hạng tắt.

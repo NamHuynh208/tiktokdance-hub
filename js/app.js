@@ -4,7 +4,7 @@ C.NEUTRAL = norm(C.NEUTRAL);
 C.OTHER = norm(C.OTHER);
 C.steps.forEach(s => { s.label = norm(s.label); });
 const steps = C.steps;
-const nameOf = label => (label === C.NEUTRAL ? 'Đứng yên' : steps.find(s => s.label === label)?.name || label);
+const nameOf = label => (label === C.NEUTRAL ? (C.NEUTRAL_NAME || 'Đứng yên') : steps.find(s => s.label === label)?.name || label);
 
 const stab = new Stabilizer(C.threshold, C.holdMs);
 let onFrame = null; // phần nào đang chạy thì gắn handler vào đây
