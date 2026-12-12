@@ -34,7 +34,7 @@ const CONFIG = {
 
   // Supabase (phần 3). Để trống thì bảng xếp hạng tắt.
   supabase: {
-    url: '',      // vd: https://abcxyz.supabase.co
-    anonKey: '',  // khoá anon/publishable (được phép public, KHÔNG dùng service_role)
+    url: 'https://uifasfbjxwlcreowebgv.supabase.co',
+    anonKey: 'sb_publishable_SnIaCLKB27BvytwDnamIKQ_lqtnP8o7', // khoá publishable (được phép public, KHÔNG dùng secret/service_role)
   },
 };
