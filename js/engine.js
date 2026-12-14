@@ -46,7 +46,8 @@ function createTransition(prev, target, transitionMs) {
 function createTimeline(steps, o) {
   let i = 0;
   let otherSince = null;
-  let mustLeave = false; // bước sau cùng động tác với bước vừa trúng (nhích vai trái 2 lần): phải rời tư thế rồi làm lại
+  let mustLeave = false; // bước sau cùng động tác với bước vừa trúng (nhích vai trái 2 lần): rời tư thế rồi làm lại, hoặc giữ đủ lâu
+  let lastHitT = 0;
   const hits = steps.map(() => 0); // xác suất lúc trúng, 0 = trượt
   return {
     hits,
@@ -66,8 +67,12 @@ function createTimeline(steps, o) {
       }
 
       if (mustLeave && stable !== s.label) mustLeave = false;
-      if (!mustLeave && t >= s.t - o.before && t <= s.t + o.after && stable === s.label) {
+      // giữ nguyên không rời cũng tính lần 2, miễn đã tới gần nhịp 2 và đã giữ thêm ít nhất nửa khoảng cách 2 nhịp
+      const half = mustLeave ? (s.t - steps[i - 1].t) / 2 : 0;
+      const heldEnough = mustLeave && t >= s.t - half && t - lastHitT >= half;
+      if ((!mustLeave || heldEnough) && t >= s.t - o.before && t <= s.t + o.after && stable === s.label) {
         hits[i] = prob;
+        lastHitT = t;
         mustLeave = steps[i + 1]?.label === s.label;
         return { type: 'hit', index: i++ };
       }
