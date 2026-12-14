@@ -36,10 +36,15 @@ assert.deepStrictEqual(tl.update(0, 4.6, null, 'X', 0.9), { type: 'miss', index:
 assert.deepStrictEqual(tl.update(0, 5, null, 'X', 0.9), { type: 'end', index: 2 });
 assert.strictEqual(scoreOf(tl.hits), 90);
 
-// Bước lặp cùng nhãn (nhích vai 2 lần): model không thấy khoảng nghỉ giữa 2 lần nhún nên giữ tư thế vẫn tính
+// Bước lặp cùng nhãn (nhích vai trái 2 lần): giữ nguyên tư thế không tính lần 2, phải rời tư thế rồi làm lại
 tl = createTimeline([{ label: 'A', t: 2 }, { label: 'A', t: 2.5 }], { ...o, before: 1 });
 assert.deepStrictEqual(tl.update(0, 1.9, 'A', 'A', 0.9), { type: 'hit', index: 0 });
-assert.deepStrictEqual(tl.update(0, 2.0, 'A', 'A', 0.9), { type: 'hit', index: 1 });
+assert.strictEqual(tl.update(0, 2.0, 'A', 'A', 0.9), null);
+assert.strictEqual(tl.update(0, 2.1, null, 'Khac', 0.9), null);
+assert.deepStrictEqual(tl.update(0, 2.2, 'A', 'A', 0.9), { type: 'hit', index: 1 });
+tl = createTimeline([{ label: 'A', t: 2 }, { label: 'A', t: 2.5 }], { ...o, before: 1 });
+tl.update(0, 1.9, 'A', 'A', 0.9);
+assert.deepStrictEqual(tl.update(0, 3.2, 'A', 'A', 0.9), { type: 'miss', index: 1 }); // giữ mãi không tách thì trượt lần 2
 
 tl = createTimeline(steps, o);
 assert.strictEqual(tl.update(0, 0.1, null, 'Khac', 0.9), null);
