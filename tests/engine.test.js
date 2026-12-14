@@ -1,6 +1,6 @@
 // Chạy: node tests/engine.test.js
 const assert = require('assert');
-const { Stabilizer, createTransition, createTimeline, scoreOf } = require('../js/engine.js');
+const { Stabilizer, createTransition, createTimeline, scoreOf, classifyPose } = require('../js/engine.js');
 
 // Stabilizer: phải giữ đủ lâu, xác suất thấp thì không tính
 const st = new Stabilizer(0.75, 200);
@@ -44,5 +44,13 @@ assert.deepStrictEqual(tl.update(0, 2.0, 'A', 'A', 0.9), { type: 'hit', index: 1
 tl = createTimeline(steps, o);
 assert.strictEqual(tl.update(0, 0.1, null, 'Khac', 0.9), null);
 assert.deepStrictEqual(tl.update(1500, 0.2, null, 'Khac', 0.9), { type: 'other', index: 0 });
+
+// classifyPose cho đúng xác suất như lúc train bằng Python (tests/pose_cases.json: mấy khung thật + vài bộ điểm ngẫu nhiên)
+const M = require('../model/pose_mlp.json');
+for (const c of require('./pose_cases.json')) {
+  const p = classifyPose(c.lm.map(([x, y]) => ({ x, y })), M);
+  p.forEach((v, k) => assert.ok(Math.abs(v - c.p[k]) < 1e-4, `${c.gt}: lớp ${k} ${v} != ${c.p[k]}`));
+  if (c.gt) assert.strictEqual(M.classes[p.indexOf(Math.max(...p))], c.gt);
+}
 
 console.log('engine OK');

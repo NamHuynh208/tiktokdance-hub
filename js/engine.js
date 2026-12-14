@@ -78,4 +78,16 @@ function scoreOf(hits) {
   return hits.reduce((sum, p) => sum + Math.round(100 * p), 0);
 }
 
-if (typeof module !== 'undefined') module.exports = { Stabilizer, createTransition, createTimeline, scoreOf };
+// Tư thế -> xác suất từng lớp. lm: 33 điểm MediaPipe {x, y} (0..1, khung vuông đã lật gương); M: model/pose_mlp.json.
+// Lấy mũi, vai, khuỷu, cổ tay so với giữa hai vai, chia cho độ rộng vai: đứng đâu trong khung, xa hay gần đều như nhau.
+function classifyPose(lm, M) {
+  const sx = (lm[11].x + lm[12].x) / 2, sy = (lm[11].y + lm[12].y) / 2;
+  const sw = Math.max(Math.hypot(lm[11].x - lm[12].x, lm[11].y - lm[12].y), 1e-6);
+  const z = M.points.flatMap(i => [(lm[i].x - sx) / sw, (lm[i].y - sy) / sw]).map((v, i) => (v - M.mu[i]) / M.sd[i]);
+  const h = M.b1.map((b, j) => Math.max(0, z.reduce((s, v, i) => s + v * M.W1[i][j], b)));
+  const l = M.b2.map((b, k) => h.reduce((s, v, j) => s + v * M.W2[j][k], b));
+  const mx = Math.max(...l), e = l.map(v => Math.exp(v - mx)), t = e.reduce((a, b) => a + b);
+  return e.map(v => v / t);
+}
+
+if (typeof module !== 'undefined') module.exports = { Stabilizer, createTransition, createTimeline, scoreOf, classifyPose };

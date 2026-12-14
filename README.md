@@ -11,9 +11,9 @@ index.html          giao diện
 css/style.css
 js/config.js        ← CHỈ CẦN SỬA FILE NÀY (tên lớp, mốc thời gian, Supabase)
 js/engine.js        logic nhận diện (có test: node tests/engine.test.js)
-js/pose.js          camera + model Teachable Machine (+ chế độ giả lập ?mock)
+js/pose.js          camera + MediaPipe Pose Landmarker + bộ phân loại tư thế (+ chế độ giả lập ?mock)
 js/app.js           3 phần của web
-model/              ← chép model export từ Teachable Machine vào đây
+model/pose_mlp.json bộ phân loại tư thế (train từ ảnh của nhóm, xem Bước 3)
 assets/             ← tutorial.mp4 (video mẫu) + music.mp3 (nhạc)
 supabase.sql        tạo bảng xếp hạng
 ```
@@ -44,17 +44,19 @@ python -m http.server 8000
 
 Mở http://localhost:8000/?mock → bấm **Bật camera** → dùng **phím số** để giả lập tư thế (danh sách hiện trên khung camera). Cách này giúp thử cả 3 phần trước khi train xong.
 
-## Bước 3 — Gắn model vào web
+## Bước 3 — Model trên web
 
-1. Trong Teachable Machine bấm **Export Model** → tab **Tensorflow.js** → **Download** (đừng chọn Upload).
-2. Giải nén, chép 3 file `model.json`, `metadata.json`, `weights.bin` vào thư mục `model/`.
-3. Mở http://localhost:8000 (không có `?mock`). Nếu tên lớp trong `config.js` không khớp với model, web sẽ báo dòng vàng dưới camera.
+Phần chấm chính vẫn là project Teachable Machine (Bước 1). Riêng web dùng cách nhận tư thế khác, chính xác hơn:
 
-> Mỗi lần train lại (phiên bản 2, 3) thì export và chép đè vào `model/`.
+1. **MediaPipe Pose Landmarker** (Google, tải qua CDN) tìm 33 điểm trên người trong từng khung hình.
+2. Lấy mũi, 2 vai, 2 khuỷu, 2 cổ tay, tính **so với giữa hai vai và chia cho độ rộng vai**. Nhờ vậy đứng cao/thấp, lệch trái/phải, xa/gần camera đều ra cùng một kết quả (model Teachable Machine thì phải học riêng từng chỗ đứng).
+3. Một mạng nhỏ (14 → 64 → 8) trong `model/pose_mlp.json` đoán lớp. Mạng này train từ chính ảnh nhóm tự thu (cùng 8 lớp với Teachable Machine), cộng thêm ảnh lật gương có đổi nhãn trái ↔ phải.
+
+Mở http://localhost:8000 (không có `?mock`). Nếu tên lớp trong `config.js` không khớp với model, web sẽ báo dòng vàng dưới camera.
 
 ## Bước 4 — Sửa `js/config.js`
 
-- `NEUTRAL`, `OTHER`, `steps[].label`: đúng tên lớp trong Teachable Machine.
+- `NEUTRAL`, `OTHER`, `steps[].label`: đúng tên lớp trong model (`classes` trong `model/pose_mlp.json`).
 - `steps[].name`: tên hiển thị tiếng Việt.
 - **Phần 1**: chép video mẫu vào `assets/tutorial.mp4` (nên để nhóm tự quay). `steps[].video = [giây bắt đầu, giây kết thúc]` của đoạn mẫu từng động tác.
 - **Phần 2, 3**: chép nhạc vào `assets/music.mp3`. Mở http://localhost:8000/?mark, tab **2. Check động tác** → **Phát nhạc** → đến lúc mỗi động tác thì bấm **Space**. Chép các số `t` hiện ra vào `steps[].t`.

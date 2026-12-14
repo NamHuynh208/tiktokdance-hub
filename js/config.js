@@ -1,9 +1,9 @@
 // ====== CHỈ CẦN SỬA FILE NÀY khi có model, nhạc, video ======
 const CONFIG = {
-  // Thư mục chứa model.json, metadata.json, weights.bin (export từ Teachable Machine)
+  // Thư mục chứa pose_mlp.json: bộ phân loại tư thế chạy trên điểm khớp MediaPipe (train từ ảnh của nhóm)
   modelURL: 'model/',
 
-  // Tên lớp trong Teachable Machine (gõ y hệt, nên viết không dấu)
+  // Tên lớp trong model (gõ y hệt, viết không dấu)
   NEUTRAL: 'Khac',      // tư thế bắt đầu, trước động tác 1: model không có lớp đứng yên, đứng thả tay được tính là 'Khac'
   NEUTRAL_NAME: 'Đứng thả tay', // tên hiển thị của tư thế bắt đầu
   OTHER: 'Khac',        // lớp "động tác khác / vật lạ"
