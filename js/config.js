@@ -19,15 +19,16 @@ const CONFIG = {
   music: 'assets/music.mp3',
   windowBefore: 1.0,    // giây: được làm sớm hơn t bao nhiêu; lớn hơn khoảng cách giữa các động tác (~0.45 s) nên xong động tác trước là làm động tác sau được ngay
   windowAfter: 0.6,     // giây: được trễ hơn t bao nhiêu (gồm cả độ trễ holdMs + model)
-  otherMaxMs: 4000,     // rơi vào lớp OTHER lâu hơn mức này (ms) thì báo sai; dạo đầu ~2.8 s đứng thả tay, giữa bài có đoạn ~2.5 s toàn động tác ngoài 7 lớp
+  otherMaxMs: 4000,     // rơi vào lớp OTHER lâu hơn mức này (ms) thì báo sai; dạo đầu ~2.8 s đứng thả tay
 
   // Các động tác theo thứ tự trong bài.
-  //   label: tên lớp trong Teachable Machine
+  //   label: tên lớp trong model
   //   name:  tên hiển thị
   //   video: [giây bắt đầu, giây kết thúc] đoạn mẫu trong tutorialVideo (phần 1)
   //   t:     giây trong file nhạc lúc phải ở tư thế này (phần 2, 3) — đo bằng trang ?mark
   // Thứ tự + số lần lặp lấy từ video mẫu (tutorialVideo, đã chậm 0.7x). Trái/phải tính theo người tập
   // (soi gương): người mẫu đưa tay bên TRÁI màn hình = tay trái của người tập. Động tác nào cũng trái trước.
+  // 20 bước = các tư thế model MediaPipe giữ ≥ 0.15 s trên video mẫu (6.7–9.3 s: nhích vai / vuông góc trái xen nhau).
   // music = MV "Nhẹ Buông" (Hằng ssi, YouTube NbKCJtFkQ4s) cắt từ giây 58.73, tốc độ thật. Video mẫu = MV chậm 0.7x
   // bắt đầu ở giây 60.65 của MV, nên t (giây trong music) = 1.92 + 0.7 × giây trong video mẫu.
   steps: [
@@ -36,6 +37,10 @@ const CONFIG = {
     { label: 'Nhich vai trai',    name: 'Nhích vai trái',           video: [2.2, 3.0],    t: 3.84 },
     { label: 'Nhich vai trai',    name: 'Nhích vai trái (lần 2)',   video: [2.9, 3.7],    t: 4.26 },
     { label: 'Cheo tay trai',     name: 'Đưa chéo tay trái',        video: [4.6, 5.8],    t: 5.70 },
+    { label: 'Nhich vai trai',    name: 'Nhích vai trái',           video: [6.4, 7.2],    t: 6.72 },
+    { label: 'Vuong goc trai',    name: 'Tay trái vuông góc',       video: [7.0, 7.9],    t: 7.07 },
+    { label: 'Nhich vai trai',    name: 'Nhích vai trái',           video: [7.8, 8.6],    t: 7.67 },
+    { label: 'Vuong goc trai',    name: 'Tay trái vuông góc',       video: [8.4, 9.3],    t: 8.07 },
     { label: 'Tay len cao trai',  name: 'Đưa tay trái lên cao',     video: [8.8, 9.8],    t: 8.54 },
     { label: 'Tay len cao phai',  name: 'Đưa tay phải lên cao',     video: [9.6, 10.4],   t: 8.99 },
     { label: 'Tay len cao trai',  name: 'Đưa tay trái lên cao',     video: [10.3, 11.2],  t: 9.51 },
