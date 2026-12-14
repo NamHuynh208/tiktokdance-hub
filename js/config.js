@@ -5,7 +5,7 @@ const CONFIG = {
 
   // Tên lớp trong model (gõ y hệt, viết không dấu)
   NEUTRAL: 'Khac',      // tư thế bắt đầu, trước động tác 1: model không có lớp đứng yên, đứng thả tay được tính là 'Khac'
-  NEUTRAL_NAME: 'Đứng thả tay', // tên hiển thị của tư thế bắt đầu
+  NEUTRAL_NAME: 'Khác', // tên hiển thị của lớp Khac (cũng là tư thế bắt đầu: đứng thả tay)
   OTHER: 'Khac',        // lớp "động tác khác / vật lạ"
 
   threshold: 0.6,       // xác suất tối thiểu để tính là đang ở tư thế; 0.75 làm rớt lần giơ tay phải lên cao (model phân vân trái/phải ~50–60%)

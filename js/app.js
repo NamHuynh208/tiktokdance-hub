@@ -164,7 +164,7 @@ async function runTimeline(statusEl, chipsEl, stopOnFail, onEnd, rate = 1) {
       renderChips(chipsEl, ev.index, results);
       onFrame = null;
       music.pause();
-      const why = ev.type === 'miss' ? 'bị miss' : `đứng ở "${C.OTHER}" quá lâu`;
+      const why = ev.type === 'miss' ? 'bị miss' : `đứng ở "${nameOf(C.OTHER)}" quá lâu`;
       return setStatus(statusEl, `Sai ở động tác ${ev.index + 1}: ${s.name} (${why})`, 'bad');
     }
     renderChips(chipsEl, tl.index, results);
