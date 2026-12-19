@@ -1,5 +1,9 @@
 # Nhẹ Buông Conan — Tập nhảy cùng AI
 
+**Demo:** https://namhuynh208.github.io/tiktokdance-hub/ (cần webcam)
+
+Dùng MediaPipe Pose Landmarker và một mạng nơ-ron nhỏ tự train để chấm động tác nhảy ngay trên trình duyệt. Bảng xếp hạng lưu ở Supabase.
+
 Web tĩnh (HTML/JS, không cần build) gồm 3 phần:
 
 1. **Tập nhảy**: xem từng động tác theo thứ tự. AI phải thấy bạn **đi từ động tác trước sang động tác này** (đầu và cuối của chuyển động) trong thời gian cho phép thì mới qua bước.
